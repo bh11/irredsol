@@ -51,7 +51,7 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupData,
     
         local filename, pathname, dirs, dir, inds, desc, guardianData, guardianDesc, data, 
             i, j, p, d, e, orders, divs, t, info, q0, m, G, H, hom, inv,
-            pos, gdPos, maxes, cpcgscode, pcgs;
+            pos, gdPos, maxes, maxcodes, pcgs;
         
         if not IsPosInt(n) or not IsPosInt(q) or not IsPPowerInt(q)  then
             Error("n and q must be positive integers and q must be a prime power");
@@ -141,7 +141,7 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupData,
             # convert guardian data
             
             guardianData := IRREDSOL_DATA.GUARDIANS[n][q];
-            maxes := [];
+            maxcodes := [];
             
             for gdPos in [1..Length(guardianData)]  do
                 guardianDesc := guardianData[gdPos];
@@ -155,19 +155,28 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupData,
                 SetIsBijective(hom, true);
                 guardianDesc[3] := hom;
                 if TestFlag(guardianDesc[5], 0) then
-                    cpcgscode := 2^Length(FamilyPcgs(G)) - 1;
-                    pos := PositionProperty(IRREDSOL_DATA.GROUPS[n][q],
-                        desc -> desc[2] = cpcgscode and desc[1] = gdPos);
-                    if pos = fail then
-                        Error("panic: did not find guardian in list of groups");
-                    fi;
-                    AddSet(maxes, pos);
+                    # code of the canonical pcgs of the guardian itself
+                    maxcodes[gdPos] := 2^Length(FamilyPcgs(G)) - 1;
                 fi;
             od;    
             
-            # compute group orders
+            # find the maximal guardians in one pass over the groups
             
             data := IRREDSOL_DATA.GROUPS[n][q];
+            maxes := [];
+            for pos in [1..Length(data)] do
+                if IsBound(data[pos]) and IsBound(maxcodes[data[pos][1]])
+                        and data[pos][2] = maxcodes[data[pos][1]] then
+                    AddSet(maxes, pos);
+                    Unbind(maxcodes[data[pos][1]]);
+                fi;
+            od;
+            if not IsEmpty(maxcodes) then
+                Error("panic: did not find guardian in list of groups");
+            fi;
+
+            # compute group orders
+
             for d in data do
                 pcgs := FamilyPcgs(Source(guardianData[d[1]][3])); # get pcgs of guardian
                 d[4] := OrderGroupByCanonicalPcgsByNumber(pcgs, d[2]);
