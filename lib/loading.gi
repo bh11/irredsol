@@ -193,6 +193,14 @@ InstallGlobalFunction(LoadedAbsolutelyIrreducibleSolubleGroupData,
         local n, p, data, fields;
         
         data := [];
+
+        # degree-1 data is kept in GROUPS_DIM1, not in GROUPS
+        fields := Filtered([1..Length(IRREDSOL_DATA.GROUPS_DIM1)],
+            q -> IsBound(IRREDSOL_DATA.GROUPS_DIM1[q]));
+        if not IsEmpty(fields) then
+            Add(data, [1, fields]);
+        fi;
+
         for n in [1..Length(IRREDSOL_DATA.GROUPS)] do
             if IsBound(IRREDSOL_DATA.GROUPS[n]) then
                 fields := [];
@@ -254,8 +262,7 @@ InstallGlobalFunction(UnloadAbsolutelyIrreducibleSolubleGroupData,
             UnbindIfBound(IRREDSOL_DATA.GUARDIANS, arg[1]);
             UnbindIfBound(IRREDSOL_DATA.PRIM_GUARDIANS, arg[1]);
             if arg[1] = 1 then
-                UnbindGlobal("IRREDSOL_DATA.GROUPS_DIM1");
-                BindGlobal("IRREDSOL_DATA.GROUPS_DIM1", []);
+                IRREDSOL_DATA.GROUPS_DIM1 := [];
             else
                 UnbindIfBound(IRREDSOL_DATA.GROUPS, arg[1]);
                 UnbindIfBound(IRREDSOL_DATA.MAX, arg[1]);
