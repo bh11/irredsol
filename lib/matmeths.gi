@@ -520,8 +520,7 @@ InstallMethod(RepresentationIsomorphism, "for mat group handled by nice mono.", 
         H := NiceObject(G);
         
         if IsSolvableGroup(H) then
-            nice := IsomorphismPcGroup(G);
-            H := Range (nice);
+            TryNextMethod(); # use a pc group
         fi;
         
         return GroupHomomorphismByFunction(H, G, 
@@ -540,12 +539,17 @@ InstallMethod(RepresentationIsomorphism, "soluble group: inverse of IsomorphismP
     [IsMatrixGroup], 0,
     function(G)
 
-        local nice;
+        local nice, pcgs, rep;
         
         nice := IsomorphismPcGroup(G);
-        return GroupHomomorphismByFunction(Range(nice), G, 
-            x -> PreImagesRepresentativeNC(nice, x),
-            x -> ImageElm(nice, x));
+
+        # images of pcgs elements are much cheaper than preimages under nice
+        pcgs := Pcgs(Range(nice));
+        rep := GroupHomomorphismByImagesNC(Range(nice), G,
+            pcgs, List(pcgs, x -> PreImagesRepresentativeNC(nice, x)));
+        SetIsBijective(rep, true);
+        SetInverseGeneralMapping(rep, nice);
+        return rep;
     end);
     
 
