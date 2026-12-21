@@ -46,7 +46,7 @@ release: dist
 dist: testver update_in manual tar
 
 testver:
-	if [ "$(tarfile)" == "irredsol/irredsol-dev.tar" ]; \
+	if [[ "$(VERSION)" == *dev* ]]; \
 		then echo "Please define VERSION in make call"; \
         exit 1; \
 	fi
@@ -91,7 +91,7 @@ tar: update_in
 	export COPYFILE_DISABLE=1; \
 	cd ../; \
 	rm -f $(tarfile); \
-	rm -f $(tarfile).bz2; \
+	rm -f $(tarfile).gz; \
 	chmod -R a+rX irredsol; \
 	chmod -R go-w irredsol; \
 	for file in $(update_files); \
@@ -141,18 +141,15 @@ tar: update_in
 		chmod -w irredsol/$$outfile; \
 	done; 
 
-testinstall:
-teststandard:
-testall:
+testinstall teststandard testall:
 	gap $(TESTOPTS) tst/testall.g
 
 coverage:
 	mkdir -p private/coverage
-	echo 'Read("tst/in.g");quit;' \
-		| gap $(TESTOPTS) --cover private/coverage/cover.gz >/dev/null
+	gap $(TESTOPTS) --cover private/coverage/cover.gz tst/testall.g >/dev/null
 	echo 'LoadPackage("profiling", "", false); \
 		OutputAnnotatedCodeCoverageFiles("private/coverage/cover.gz", \
-			Filename(DirectoriesPackageLibrary("crisp"), ""), \
+			Filename(DirectoriesPackageLibrary("irredsol"), ""), \
 			"private/coverage");' \
 		| gap -b -q -A; \
 	open private/coverage/index.html
