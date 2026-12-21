@@ -214,6 +214,9 @@ InstallMethod(IsPrimitiveMatrixGroupOp, "for matrix group over finite field, con
         if not IsSubset(F, FieldOfMatrixGroup(G)) then
             Error("G must be a matrix group over F");
         fi;
+        if not IsIrreducibleMatrixGroup(G, F) then
+            return false;
+        fi;
         iso := IsomorphismPcGroup(G);
         inv := InverseGeneralMapping (iso);
         SetIsBijective (inv, true);
@@ -237,6 +240,9 @@ InstallMethod(IsPrimitiveMatrixGroupOp, "for matrix group over finite field, use
         if not IsSubset(F, FieldOfMatrixGroup(G)) then
             Error("G must be a matrix group over F");
         fi;
+        if not IsIrreducibleMatrixGroup(G, F) then
+            return false;
+        fi;
         return SmallBlockDimensionOfRepresentation (
             Source (RepresentationIsomorphism (G)), RepresentationIsomorphism (G), F, DegreeOfMatrixGroup(G)) = DegreeOfMatrixGroup(G);        
     end);
@@ -257,6 +263,9 @@ InstallMethod(IsPrimitiveMatrixGroupOp, "for matrix group over finite field, use
         local iso, inv;
         if not IsSubset(F, FieldOfMatrixGroup(G)) then
             Error("G must be a matrix group over F");
+        fi;
+        if not IsIrreducibleMatrixGroup(G, F) then
+            return false;
         fi;
         iso := NiceMonomorphism (G);
         inv := GroupHomomorphismByFunction(NiceObject (G), G, 
