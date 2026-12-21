@@ -13,7 +13,7 @@
 ##  Let <G> be a finite soluble group with pcgs <pcgs>, and let <hom> be a 
 ##  group hom. $<hom>\colon G \to GL(n, p)$, where $p$ is a prime. Let  $E$ 
 ##  denote the split
-##  extension of $G$ by $V = \F_p$, where <G> acts on <V> via <hom>.
+##  extension of $G$ by $V = \F_p^n$, where <G> acts on <V> via <hom>.
 ##  This function returns a record with the following components.
 ##     ext:   the group $E$ as a new pc group
 ##     V:     the subgroup $V$ of $E$ corresponding to the vector space

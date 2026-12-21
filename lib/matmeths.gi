@@ -762,7 +762,7 @@ InstallMethod(TraceField, "for irreducible matrix group over finite field", true
             # then module1^x = (module1^x)^q0 = (module1^q0)^(x^q0) = module2^(x^q0)
             # which shows that module1 and module2 are conjugate.
 
-            # see also S. P. Glasby, R. B. Howlett, Writing representations over mnimal fields,
+            # see also S. P. Glasby, R. B. Howlett, Writing representations over minimal fields,
             # Comm. Alg. 25 (1997), 1703--1711
             
              if MTX.Isomorphism (module, module2) <> fail then
@@ -833,8 +833,8 @@ InstallMethod(SplittingField, "use MeatAxe", true,
 ##  returns a matrix x such that the matrix entries of G^x lie in the
 ##  trace field of G.
 ##  
-##  The absolutely irreducible case is an impelemntation of an algorithm by
-##  S. P. Glasby, R. B. Howlett, Writing representations over mnimal fields,
+##  The absolutely irreducible case is an implementation of an algorithm by
+##  S. P. Glasby, R. B. Howlett, Writing representations over minimal fields,
 ##  Comm. Alg. 25 (1997), 1703--1711
 ##
 InstallMethod(ConjugatingMatTraceField, "for irreducible FFE matrix group",     

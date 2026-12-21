@@ -23,15 +23,15 @@ as an abstract group need not be primitive as a permutation group.
 Now assume that <G> is primitive and soluble. Then there exists a unique conjugacy class of 
 such maximal subgroups~<M>; the index of <M> in <G> is called the {\it degree} of <G>.
 Moreover, $<M>$ 
-complements the socle <N> of $<G>$. THe socle <N> coincides with the Fitting 
+complements the socle <N> of $<G>$. The socle <N> coincides with the Fitting 
 subgroup of <G>; it is the unique minimal normal subgroup <N> of~<G>. Therefore, 
 the index of <M> in <G> is a prime power, $p^n$, say.
-Regarding <N> as a $\F_p$-vector space, <M> acts as an irreducible subgroup of $GL(n,p)$ on <N>.
+Regarding <N> as an $\F_p$-vector space, <M> acts as an irreducible subgroup of $GL(n,p)$ on <N>.
 Conversely, if <M> is an irreducible soluble subgroup of $GL(n,p)$, and $V = \F_p^n$, then the
 split extension of $V$ by <M> is a primitive soluble group. 
-This establishes a well known
+This establishes a well-known
 bijection between the isomorphism types (or, equivalently, the 
-$Sym(p^n)$-conjugacy classes) of primitive soluble permutation groups of degree
+${\rm Sym}(p^n)$-conjugacy classes) of primitive soluble permutation groups of degree
 $<p>^<n>$ and the conjugacy classes of irreducible soluble subgroups of $GL(n, p)$.
 
 The {\IRREDSOL} package provides functions for translating between primitive soluble 
@@ -52,7 +52,7 @@ soluble groups}\null
 \>PrimitiveSolvablePermGroup(<n>,<p>,<d>,<k>) F
 
 These functions return the primitive soluble pc group resp. primitive soluble 
-permutation group obtainewd as the natural split extension of $V = \F_p^n$ by
+permutation group obtained as the natural split extension of $V = \F_p^n$ by
 `IrreducibleSolubleMatrixGroup'(<n>,<p>,<d>,<k>). Here, <n> is a positive 
 integer, <p> is a prime, <d> divides <n> and <k> occurs in the list 
 `IndicesIrreducibleSolubleMatrixGroups'(<n>,<p>,<d>) 
@@ -68,10 +68,10 @@ with the same arguments.
 \>PrimitivePcGroupIrreducibleMatrixGroupNC(<G>) F
 
 For a given irreducible soluble matrix group <G> over a prime field, this function
-returns a primitive pc group <H> which is the split extension of <G> with its natural
-underlying vector space~<V>. The `NC' version does not check whether <G> is over a prime field, 
+returns a primitive pc group <H> which is the split extension of the natural
+underlying vector space~<V> of <G> by <G>. The `NC' version does not check whether <G> is over a prime field, 
 or whether <G> is irreducible. The group <H> has an attribute `Socle' (see "ref:Socle"), corresponding to~<V>. If the package {\CRISP} is loaded, 
-then the attribute `SocleComplement' (see {\CRISP} reference manual "crisp:SocleComplement") is set to a subgroup of 
+then the attribute `SocleComplement' (see "crisp:SocleComplement" in the {\CRISP} manual) is set to a subgroup of 
 <H> isomorphic with <G>.
 
 \beginexample
@@ -103,6 +103,12 @@ gap> PrimitivePermGroupIrreducibleMatrixGroup(
 \>`IrreducibleMatrixGroupPrimitiveSolubleGroup(<G>)'%
 {IrreducibleMatrixGroupPrimitiveSolubleGroup}%
 @{`IrreducibleMatrixGroup\\Primitive\\SolubleGroup'} F
+\>`IrreducibleMatrixGroupPrimitiveSolubleGroupNC(<G>)'%
+{IrreducibleMatrixGroupPrimitiveSolubleGroupNC}%
+@{`IrreducibleMatrixGroup\\Primitive\\SolubleGroupNC'} F
+\>`IrreducibleMatrixGroupPrimitiveSolvableGroup(<G>)'%
+{IrreducibleMatrixGroupPrimitiveSolvableGroup}%
+@{`IrreducibleMatrixGroup\\Primitive\\SolvableGroup'} F
 \>`IrreducibleMatrixGroupPrimitiveSolvableGroupNC(<G>)'%
 {IrreducibleMatrixGroupPrimitiveSolvableGroupNC}%
 @{`IrreducibleMatrixGroup\\Primitive\\SolvableGroupNC'} F
@@ -135,7 +141,7 @@ in <arg_i>.  The arguments <func_1>, <func_2>, \dots,
 must be {\GAP} functions which take a pc group as their only argument and return a
 value, and <arg_1>, <arg_2>,
 \dots,  must be lists. If <arg_i> is not a list, <arg_i> is replaced by the list
-`'[<arg_i>`]'. One of the functions must be `Degree' or one of its
+`['<arg_i>`]'. One of the functions must be `Degree' or one of its
 equivalents, see below.
 
 The following functions <func_i> are handled particularly efficiently.
@@ -164,7 +170,7 @@ group <G> in the  {\IRREDSOL} library for which the return value of $<func_i>(G)
 must be {\GAP} functions which take a pc group as their only argument and return a
 value, and <arg_1>, <arg_2>,
 \dots,  must be lists. If <arg_i> is not a list, <arg_i> is replaced by the list
-`['<arg_i>`]'. One of the functions must be `Degree' or one of its, equivalents, `NrMovedPoints' or `LargestMovedPoint'.
+`['<arg_i>`]'. One of the functions must be `Degree' or one of its equivalents, `NrMovedPoints' or `LargestMovedPoint'.
 
 For a list of functions which are handled particularly efficiently, see
 "AllPrimitivePcGroups".
@@ -182,14 +188,14 @@ $<func_i>(G)$ lies in <arg_i>. The arguments <func_1>, <func_2>, \dots,
 must be {\GAP} functions taking a pc group as their only argument and returning 
 a value, and <arg_1>, <arg_2>, \dots, 
 must be lists. If <arg_i> is not a list, <arg_i> is replaced by the list `['<arg_i>`]'.
-One of the functions must be `Degree' or one of its, equivalents, `NrMovedPoints' 
+One of the functions must be `Degree' or one of its equivalents, `NrMovedPoints' 
 or `LargestMovedPoint'.
 For a list of functions which are handled particularly efficiently, see
 "AllPrimitivePcGroups".
 
 Using 
 
-`IteratorPrimitivePcGroups'(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots)) 
+`IteratorPrimitivePcGroups'(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) 
 
 is functionally equivalent to 
 
@@ -228,9 +234,9 @@ The following functions <func_i> are handled particularly efficiently.
 \item{--} `Order', `Size'
 \endlist
 
-Note that there is also a function `IteratorPrimitivePermGroups' (see
-"IteratorPrimitivePermGroups") which allows one to run through the list produced by
-`AllPrimitivePcGroups' without having to store all of the groups
+Note that there is also a function `IteratorPrimitiveSolublePermGroups' (see
+"IteratorPrimitiveSolublePermGroups") which allows one to run through the list produced by
+`AllPrimitiveSolublePermGroups' without having to store all of the groups
 simultaneously.
 
 \beginexample
@@ -255,7 +261,7 @@ for which the return value of $<func_i>(G)$ lies in
 must be {\GAP} functions which take a permutation group as their only argument and return a
 value, and <arg_1>, <arg_2>,
 \dots,  must be lists. If <arg_i> is not a list, <arg_i> is replaced by the list
-`['<arg_i>`]'. One of the functions must be `Degree' or one of its, equivalents, `NrMovedPoints' or `LargestMovedPoint'.
+`['<arg_i>`]'. One of the functions must be `Degree' or one of its equivalents, `NrMovedPoints' or `LargestMovedPoint'.
 
 For a list of functions which are handled particularly efficiently, see
 "AllPrimitiveSolublePermGroups".
@@ -265,22 +271,23 @@ gap> OnePrimitiveSolublePermGroup(Degree, [1..100], Size, [123321]);
 fail
 \endexample
 
-\>IteratorPrimitivePermGroups(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
+\>IteratorPrimitiveSolublePermGroups(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
+\>IteratorPrimitiveSolvablePermGroups(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
 
 This function returns an iterator which runs through the list of all primitive soluble
-groups <G> in the  {\IRREDSOL} library such that
+permutation groups <G> in the  {\IRREDSOL} library such that
 $<func_i>(G)$ lies in <arg_i>. The arguments <func_1>, <func_2>, \dots,
-must be {\GAP} functions taking a pc group as their only argument and returning 
+must be {\GAP} functions taking a permutation group as their only argument and returning 
 a value, and <arg_1>, <arg_2>, \dots, 
 must be lists. If <arg_i> is not a list, <arg_i> is replaced by the list `['<arg_i>`]'.
-One of the functions must be `Degree' or one of its, equivalents, `NrMovedPoints' 
+One of the functions must be `Degree' or one of its equivalents, `NrMovedPoints' 
 or `LargestMovedPoint'.
 For a list of functions which are handled particularly efficiently, see
 "AllPrimitiveSolublePermGroups".
 
 Using 
 
-`IteratorPrimitiveSolublePermGroups'(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots)) 
+`IteratorPrimitiveSolublePermGroups'(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) 
 
 is functionally equivalent to 
 
@@ -307,10 +314,10 @@ compute all relevant permutation groups at the same time.
 \>IdPrimitiveSolvableGroup(<G>) F
 \>IdPrimitiveSolvableGroupNC(<G>) F
 
-returns the id of the primitive soluble group <G>. This is the same as
+This function returns the id of the primitive soluble group <G>. This is the same as
 the id of `IrreducibleMatrixGroupPrimitiveSolubleGroup'(<G>), see "IrreducibleMatrixGroupPrimitiveSolubleGroup" and "IdIrreducibleSolubleMatrixGroup".
 Note that two primitive soluble groups are isomorphic if, and only if, their
-ids returned by `IdPrimitivePcGroup' are the same. The NC version does not
+ids returned by `IdPrimitiveSolubleGroup' are the same. The NC version does not
 check whether <G> is primitive and soluble.
 
 \beginexample
@@ -328,7 +335,7 @@ gap> IdPrimitiveSolubleGroup(G);
 \>RecognitionPrimitiveSolvableGroup(<G>,<wantiso>) F
 
 This function returns a record <r> which identifies the primitive soluble group <G>.
-The component `id' is always present and contains the id of <G>. if <wantiso> is `true', then
+The component `id' is always present and contains the id of <G>. If <wantiso> is `true', then
 the component `iso' is bound to an isomorphism from <G> into a primitive pc group.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -346,7 +353,7 @@ the component `iso' is bound to an isomorphism from <G> into a primitive pc grou
 @{`PrimitivePermutationGroup\\Irreducible\\MatrixGroupNC'} F
 \>AllPrimitiveSolublePermutationGroups(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
 \>AllPrimitiveSolvablePermutationGroups(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
-\>IteratorPrimitivePermutationGroups(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
+\>IteratorPrimitiveSolublePermutationGroups(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
 \>OnePrimitiveSolublePermutationGroup(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
 \>OnePrimitiveSolvablePermutationGroup(<func_1>, <arg_1>, <func_2>, <arg_2>, \dots) F
 

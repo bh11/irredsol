@@ -1,6 +1,6 @@
 ############################################################################
 ##
-##  access.gd                     IRREDSOL                  Burkhard Höfling
+##  obsolete.gi                   IRREDSOL                  Burkhard Höfling
 ##
 ##  Copyright © 2003–2016 Burkhard Höfling
 ##

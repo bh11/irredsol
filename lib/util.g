@@ -66,11 +66,11 @@ BindGlobal("DECLARE_IRREDSOL_FUNCTION",
 
 ############################################################################
 ##
-#F  DECLAE_IRREDSOL_OBSOLETE
+#F  DECLARE_IRREDSOL_OBSOLETE
 ##
 ##  
 ##  
-BindGlobal("DECLAE_IRREDSOL_OBSOLETE", 
+BindGlobal("DECLARE_IRREDSOL_OBSOLETE", 
      function(name, new)
           BindGlobal(name, function(arg)
                 Info(InfoWarning, 1, "The function `", name, "' is deprecated. ",

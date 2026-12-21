@@ -16,10 +16,10 @@ system. It is available for download from
 https://www.gap-system.org/Packages/irredsol.html
 
 To install IRREDSOL, move the package archive file into the 'pkg'
-directory in which you plan to install IRREDSOL. Usually, this will be 
-the directory 'pkg' in the GAP directory.
+directory in which you plan to install IRREDSOL, and unpack it there.
+Usually, this will be the directory 'pkg' in the GAP directory.
 
-You should now have a directory `irredsol-IRREDSOL_VERSION' in the `pkg' directory.
+You should now have a directory 'irredsol-IRREDSOL_VERSION' in the 'pkg' directory.
 
 If you already have a previous version of IRREDSOL, that is, there is a 
 directory whose name starts with 'irredsol' in the 'pkg' directory, you
@@ -30,7 +30,7 @@ To load the IRREDSOL package manually, start GAP and type
     LoadPackage ("irredsol");
 
 at the GAP prompt. If everything is ok, this should print a 
-banner (if IRREDSOL is not already loaded) and return `true'.
+banner (if IRREDSOL is not already loaded) and return 'true'.
 
 Please do not hesitate to report any bugs or other problems/suggestions to the 
 author:

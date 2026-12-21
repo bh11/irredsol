@@ -59,7 +59,7 @@ DECLARE_IRREDSOL_FUNCTION("TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintDa
 #F  LoadAbsolutelyIrreducibleSolubleGroupFingerprintData(<n>, <q>, <index>)
 ##
 ##  loads the <index>-th fingerprint data file for subgroups of GL(n,q) 
-##  The fiongerprint data is a record with entries elms
+##  The fingerprint data is a record with entries elms
 ##  and fps. elms is a set of lists of four integers each.
 ##  Each entry of elms corresponds to the fingerprint of one conjugacy 
 ##  class of elements.

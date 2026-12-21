@@ -11,7 +11,7 @@ SetPackageInfo( rec(
 ##  This is case sensitive, use your preferred spelling.
 
 PackageName := "IRREDSOL",
-Subtitle := "A library of irreducible soluble linear groups over finite fields and of finite primivite soluble groups",
+Subtitle := "A library of irreducible soluble linear groups over finite fields and of finite primitive soluble groups",
 ##  See '?Extending: Version Numbers' in GAP help for an explanation
 ##  of valid version numbers.
 Version := "IRREDSOL_VERSION",
@@ -26,7 +26,7 @@ BannerString := "\
 ----------------------------------------------------------------------\n\
                           IRREDSOL Version IRREDSOL_VERSION\n\
   A library of irreducible soluble linear groups over finite fields\n\
-                and of finite primivite soluble groups\n\
+                and of finite primitive soluble groups\n\
                          by Burkhard Höfling\n\
 ----------------------------------------------------------------------\n",
 ##  URL of the archive(s) of the current package release, but *without*
@@ -96,7 +96,7 @@ TestFile := "tst/testall.g",
 # Keywords := ["Smith normal form", "p-adic", "rational matrix inversion"]
 Keywords := ["linear group", "matrix group", "irreducible matrix group",
    "absolutely irreducible matrix group",
-   "soluble group", "soluble group",
+   "soluble group", "solvable group",
    "library", "data base",
    "matrix group recognition", "conjugacy of matrix groups",
    "finite field", "trace field"],

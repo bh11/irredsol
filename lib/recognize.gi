@@ -343,7 +343,7 @@ InstallGlobalFunction(ConjugatingMatIrreducibleRepOrFail,
     fi;
     
     if mincost > maxcost then
-        Info(InfoMorph, 1, "ConjugatingMat: too expoensive");
+        Info(InfoMorph, 1, "ConjugatingMat: too expensive");
         return "too expensive";
     fi;
     Info(InfoMorph, 1, "ConjugatingMat: using generating system of cost ", mincost);
@@ -489,7 +489,7 @@ InstallGlobalFunction(ConjugatingMatIrreducibleRepOrFail,
                     hom := GroupGeneralMappingByImagesNC(G, H,
                         List(gens, g -> PreImagesRepresentativeNC(homG, g)), imgs);
                     if not IsGroupHomomorphism(hom) or not IsBijective(hom) then
-                        Error("hom is not an isomophism");
+                        Error("hom is not an isomorphism");
                     fi;
                     Info(InfoMorph, 1, "ConjugatingMat: found after ", count, " attempts");
                     Info(InfoMorph, 2, "ConjugatingMat: found indices ", ind);
@@ -630,7 +630,7 @@ end);
 ##
 ##  version of RecognitionIrreducibleSolubleMatrixGroupNC which 
 ##  only works for absolutely irreducible groups G. This version
-##  allows to prescribe a set of absolutely irreducible subgroups
+##  allows one to prescribe a set of absolutely irreducible subgroups
 ##  to which G is compared. This set is described as a subset <inds> of 
 ##  IndicesAbsolutelyIrreducibleSolubleMatrixGroups(n, q), where n is the
 ##  degree of G and q is the order of the trace field of G. if inds is fail,
@@ -663,7 +663,7 @@ InstallGlobalFunction(RecognitionAISMatrixGroup,
         if Length(inds) = 0 then
             Error("panic: no group of order ", order, " in the IRREDSOL library");
         elif Length(inds) > 1 then 
-            # cut down candidate grops by looking at fingerprints
+            # cut down candidate groups by looking at fingerprints
             if not TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintIndex(n, q) then
                 fppos := fail;
             else
@@ -737,7 +737,7 @@ InstallGlobalFunction(RecognitionAISMatrixGroup,
         fi;
 
         if Length(inds) > 1 or wantmat or wantiso then 
-            # rewrite G over smaller field if necc.
+            # rewrite G over smaller field if necessary
             
             Info(InfoIrredsol, 1, "rewriting group over its trace field");
             
@@ -848,7 +848,7 @@ InstallGlobalFunction(RecognitionAISMatrixGroup,
 #F  RecognitionIrreducibleSolubleMatrixGroup(G, wantmat, wantgroup)
 ##
 ##  Let G be an irreducible soluble matrix group over a finite field. 
-##  This function identifies a conjugate H of G group in the library. 
+##  This function identifies a conjugate H of G in the library. 
 ##
 ##  It returns a record which has the following entries:
 ##  id:                     contains the id of H (and thus of G), 
@@ -1068,7 +1068,7 @@ InstallGlobalFunction(RecognitionIrreducibleSolubleMatrixGroupNC,
             fi;
 
         fi;
-        Info(InfoIrredsol, 1, "irreducible group id is", newinfo.id);
+        Info(InfoIrredsol, 1, "irreducible group id is ", newinfo.id);
         return newinfo;
     end);
 
