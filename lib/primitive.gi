@@ -310,7 +310,7 @@ InstallGlobalFunction(IrreducibleMatrixGroupPrimitiveSolubleGroupNC,
             od;
             Add(mats, ImmutableMatrix(F, mat));
         od;
-        H := Group(mats);
+        H := Group(mats, ImmutableMatrix(F, IdentityMat(Length(pcgsN), F)));
         SetSize(H, Size(G)/Size(N));
         GmodN := PcGroupWithPcgs(pcgsGmodN);
         hom := GroupGeneralMappingByImagesNC(GmodN, H, FamilyPcgs(GmodN), mats);
