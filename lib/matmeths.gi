@@ -568,7 +568,7 @@ InstallMethod(RepresentationIsomorphism, "soluble group: inverse of IsomorphismP
 ##
 InstallGlobalFunction(ImprimitivitySystemsForRepresentation, function(G, rep, F, limit)
 
-    local systems, max, M, gens, m, c, cf, hom, subsys, sys, newsys, homBasis, homSpace, bas, bas2, newbasis, pos, orb;
+    local systems, max, M, gens, m, c, cf, hom, subsys, sys, newsys, homBasis, coeffs, bas, newbasis, pos, orb;
     
     if DegreeOfMatrixGroup(Range (rep))< limit then
         return     [rec(bases := [IdentityMat (DegreeOfMatrixGroup(Range (rep)), F)], stab1 := G, min := true)];
@@ -596,9 +596,9 @@ InstallGlobalFunction(ImprimitivitySystemsForRepresentation, function(G, rep, F,
                             
                             # translate result back
                             
-                            homSpace := VectorSpace(F, homBasis{[2..Length(homBasis)]}, 0*homBasis[1], "basis");
-                            for bas2 in Enumerator(homSpace) do
-                                bas := homBasis[1] + bas2;
+                            # one hom per line of Hom(cf, m): their images are all submodules isomorphic to cf
+                            for coeffs in NormedRowVectors(F^Length(homBasis)) do
+                                bas := LinearCombination(homBasis, coeffs);
                                   for sys in subsys do
                                     newbasis := List(sys.bases[1]*bas, ShallowCopy);
                                     TriangulizeMat (newbasis);
