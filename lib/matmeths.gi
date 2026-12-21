@@ -630,22 +630,6 @@ end);
 
 ############################################################################
 ##
-#A  ImprimitivitySystemsOp(<G>, <F>)
-##
-##  see IRREDSOL documentation
-##  
-InstallMethod(ImprimitivitySystemsOp, "for matrix group handled by nice mono. and finite field", 
-    IsMatGroupOverFieldFam,
-    [IsFFEMatrixGroup and IsHandledByNiceMonomorphism, IsField and IsFinite], 0, 
-    function(G, F)
-        local rep;
-        rep := RepresentationIsomorphism (G);
-        return ImprimitivitySystemsForRepresentation (Source (rep), rep, F, 0);
-    end);
-    
-    
-############################################################################
-##
 #M  ImprimitivitySystemsOp(<G>, <F>)
 ##
 ##  see IRREDSOL documentation
