@@ -117,7 +117,7 @@ true
 \endexample
 
 
-\>IdAbsolutelyIrreducibleSolubleMatrixGroup(<G>) A
+\>IdAbsolutelyIrreducibleSolubleMatrixGroup(<G>) F
 \>`RecognitionAbsolutelyIrreducibleSolubleMatrixGroup(%
    <G>, <wantmat>, <wantgroup>)'%
 {RecognitionAbsolutelyIrreducibleSolubleMatrixGroup}%
@@ -126,7 +126,7 @@ true
    <G>, <wantmat>,<wantgroup>)'%
 {RecognitionAbsolutelyIrreducibleSolubleMatrixGroupNC}%
 @{`RecognitionAbsolutelyIrreducibleSoluble\\Matrix\\Group\\NC'} F
-\>IdAbsolutelyIrreducibleSolvableMatrixGroup(<G>) A
+\>IdAbsolutelyIrreducibleSolvableMatrixGroup(<G>) F
 \>`RecognitionAbsolutelyIrreducibleSolvableMatrixGroup(%
    <G>, <wantmat>, <wantgroup>)'%
 {RecognitionAbsolutelyIrreducibleSolvableMatrixGroup}%
@@ -136,13 +136,12 @@ true
 {RecognitionAbsolutelyIrreducibleSolvableMatrixGroupNC}%
 @{`RecognitionAbsolutelyIrreducibleSolvable\\Matrix\\Group\\NC'} F
 
-These functions are no longer available. They have been replaced by the
-functions 
+These functions are deprecated. Please use
 `IdIrreducibleSolubleMatrixGroup' ("IdIrreducibleSolubleMatrixGroup"), 
 `RecognitionIrreducibleSolubleMatrixGroup' ("RecognitionIrreducibleSolubleMatrixGroup"), or
-`Recognition\-Irre\-du\-ci\-bleSolubleMatrixGroupNC' ("RecognitionIrreducibleSolubleMatrixGroupNC").
+`Recognition\-Irre\-du\-ci\-bleSolubleMatrixGroupNC' ("RecognitionIrreducibleSolubleMatrixGroupNC") instead.
 
-Note that the ids returned by the functions for absolutely irreducible groups were triples `['<n>, <q>, <k>`]', while the replacement functions use ids of the form `['<n>, <q>, <d>, <k>`]', where $<d> = 1$ in the absolutely irreducible case.
+Note that the ids returned by the functions for absolutely irreducible groups are triples `['<n>, <q>, <k>`]', while the replacement functions use ids of the form `['<n>, <q>, <d>, <k>`]', where $<d> = 1$ in the absolutely irreducible case. If <G> is not absolutely irreducible, the deprecated functions raise an error.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
