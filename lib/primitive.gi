@@ -117,8 +117,9 @@ InstallGlobalFunction(PrimitivePcGroupIrreducibleMatrixGroup,
             
         if not IsMatrixGroup(G) or not IsFinite(FieldOfMatrixGroup(G))
                 or not IsPrimeInt(Size(FieldOfMatrixGroup(G)))
+                or not IsSolvableGroup(G)
                 or not IsIrreducibleMatrixGroup(G) then
-            Error("G must be an irreducible matrix group over a prime field");
+            Error("G must be an irreducible soluble matrix group over a prime field");
         fi;
 
         return PrimitivePcGroupIrreducibleMatrixGroupNC(G);
@@ -489,8 +490,9 @@ InstallGlobalFunction(PrimitivePermGroupIrreducibleMatrixGroup,
             
         if not IsMatrixGroup(G) or not IsFinite(FieldOfMatrixGroup(G))
                 or not IsPrimeInt(Size(FieldOfMatrixGroup(G)))
+                or not IsSolvableGroup(G)
                 or not IsIrreducibleMatrixGroup(G) then
-            Error("G must be an irreducible matrix group over a prime field");
+            Error("G must be an irreducible soluble matrix group over a prime field");
         fi;
 
         return PrimitivePermGroupIrreducibleMatrixGroupNC(G);
