@@ -61,7 +61,7 @@ InstallGlobalFunction(RecognitionAbsolutelyIrreducibleSolubleMatrixGroupNC,
     function(G, wantmat, wantgroup)
         local r;
         Info(InfoWarning, 1, "Obsolete function. See ? RecognitionAbsolutelyIrreducibleSolubleMatrixGroupNC.");
-        r := RecognitionIrreducibleSolubleMatrixGroupNC(G, wantmat, wantgroup);
+        r := RecognitionIrreducibleSolubleMatrixGroupNC(G, wantmat, wantgroup, false);
         if r <> fail then
             if r.id[3] <> 1 then
                 Error("G is not absolutely irreducible");
@@ -82,7 +82,7 @@ InstallGlobalFunction("IdAbsolutelyIrreducibleSolubleMatrixGroup",
     function(G)
         local r;
         Info(InfoWarning, 1, "Obsolete function. See ? IdAbsolutelyIrreducibleSolubleMatrixGroup.");
-        r := IdIrreducibleSolubleMatrixGroup(G, false, false);
+        r := IdIrreducibleSolubleMatrixGroup(G);
         if r[3] <> 1 then
             Error("G is not absolutely irreducible");
         fi;
