@@ -86,11 +86,11 @@ InstallGlobalFunction(RecognitionPrimitiveSolubleGroup,
             Add(mats, ImmutableMatrix(F, mat));
         od;
         
-        if not MTX.IsIrreducible(GModuleByMats(mats, F)) then
+        if not MTX.IsIrreducible(GModuleByMats(mats, Length(pcgsN), F)) then
             Error("G must be primitive");
         fi;
         
-        H := Group(mats);
+        H := Group(mats, ImmutableMatrix(F, IdentityMat(Length(pcgsN), F)));
         
         # the recognition part works best if the source of the representation isomorphism is a pc group
                 
