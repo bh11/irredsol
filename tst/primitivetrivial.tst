@@ -27,5 +27,16 @@ gap> IdPrimitiveSolubleGroupNC(PrimitivePcGroup(1, 7, 1, 1));
 gap> RecognitionPrimitiveSolubleGroup(CyclicGroup(3), false).id;
 [ 1, 3, 1, 1 ]
 
+# fingerprints and conjugating matrices of the trivial matrix group
+gap> G := IrreducibleSolubleMatrixGroup(1, 3, 1, 1);;
+gap> IsList(FingerprintMatrixGroup(G));
+true
+gap> r := RecognitionIrreducibleSolubleMatrixGroup(G, true, true, true);;
+gap> [r.id, G^r.mat = r.group];
+[ [ 1, 3, 1, 1 ], true ]
+gap> r := RecognitionPrimitiveSolubleGroup(CyclicGroup(5), true);;
+gap> [r.id, Size(r.group), IsBijective(r.iso)];
+[ [ 1, 5, 1, 1 ], 5, true ]
+
 #
 gap> STOP_TEST("primitivetrivial");

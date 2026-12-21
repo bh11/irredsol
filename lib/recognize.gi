@@ -120,7 +120,8 @@ InstallMethod(FingerprintMatrixGroup, "for irreducible FFE matrix group", true,
         return res;
     end;
 
-    primes := Collected(FactorsInt(Size(G)));
+    # Collected(FactorsInt(1)) is [[1, 1]]
+    primes := List(PrimeDivisors(Size(G)), p -> [p, PValuation(Size(G), p)]);
     max := Product(primes, p -> p[2]+1);
     q := Size(TraceField(G));
     rep := RepresentationIsomorphism(G);
@@ -208,6 +209,16 @@ InstallGlobalFunction(ConjugatingMatIrreducibleRepOrFail,
 
     G := repG.group;
     H := repH.group;
+
+    # the search below needs at least one generator
+    if Size(G) = 1 then
+        if Size(H) <> 1 then
+            return fail;
+        fi;
+        return rec(iso := GroupHomomorphismByImagesNC(G, H, [], []),
+            mat := One(Range(repG.rep)));
+    fi;
+
     primes := Collected(FactorsInt(Size(G)));
     fac := Sum(primes, p -> p[2]);
     if not IsBound(repG.classes) then
