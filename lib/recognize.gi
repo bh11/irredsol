@@ -870,7 +870,7 @@ InstallGlobalFunction(RecognitionIrreducibleSolubleMatrixGroup,
         local G, wantmat, wantgroup, wantiso, info;
         
         if Length(arg) < 2 or Length(arg) > 4 then
-          Error("RecognitionIrreducibleSolubleMatrixGroup(G [, wantmat [, wantgroup [,wantiso]]])");
+          Error("RecognitionIrreducibleSolubleMatrixGroup(G, wantmat [, wantgroup [, wantiso]])");
         fi;
         
         # test if G is soluble
@@ -884,6 +884,7 @@ InstallGlobalFunction(RecognitionIrreducibleSolubleMatrixGroup,
         wantmat := arg[2];
         if Length(arg) = 2 then
             wantgroup := false;
+            wantiso := false;
         else
             wantgroup := arg[3];
             if Length(arg) = 3 then
