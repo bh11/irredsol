@@ -922,7 +922,7 @@ InstallGlobalFunction(RecognitionIrreducibleSolubleMatrixGroupNC,
         
         repG := RepresentationIsomorphism (G);
         gensG := List(GeneratorsOfGroup(Source(repG)), x -> ImageElm(repG, x));
-        moduleG := GModuleByMats (gensG, FieldOfMatrixGroup(G));
+        moduleG := GModuleByMats (gensG, DegreeOfMatrixGroup(G), FieldOfMatrixGroup(G));
         
         if not MTX.IsIrreducible (moduleG) then
             Error("G must be irreducible over FieldOfMatrixGroup(G)");
