@@ -32,7 +32,7 @@ manexts=.bbl .ind .idx .six .pdf .mst .toc \
 
 testfiles=testall.g randomirred.g # we wrap *.tst as well
 
-update_files=README.in.txt index.in.html PackageInfo.in.g doc/manual.in.tex LICENSE.in.txt
+update_files=README.in.txt index.in.html PackageInfo.in.g doc/manual.in.tex LICENSE.in.txt doc/copyright.in.tex
 
 
 tarfile=irredsol/irredsol-$(VERSION).tar
