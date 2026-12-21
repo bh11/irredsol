@@ -48,13 +48,7 @@ InstallGlobalFunction(SelectionIrreducibleSolubleMatrixGroups,
                     Error("maximality information not available for groups which are not absolutely irreducible");
                 fi;
             
-			if max then
-			    if Length(descs) in indices then
-				  indices := [Length(descs)];
-			    else
-			        RemoveSet(indices, Length(descs));
-                    fi;
-			fi;
+                indices := Filtered(indices, i -> (i = Length(descs)) = max);
             fi;
             
           
@@ -276,12 +270,13 @@ InstallGlobalFunction(IteratorIrreducibleSolubleMatrixGroups,
             iter.testvals := r.values;
         else
             iter.testfuncs := fail;
+            iter.testvals := fail;
         fi;
         
         iter.dims := r.specialvalues[1];
         
         if IsBound(r.specialvalues[2]) then # if field characteristic is given
-            iter.qs := Filtered(r.specialvalues[3], field -> SmallestRootInt(Size(field)) in r.specialvalues[2]);
+            iter.qs := List(Filtered(r.specialvalues[3], field -> SmallestRootInt(Size(field)) in r.specialvalues[2]), Size);
         else
             iter.qs := List(r.specialvalues[3], Size);
         fi;
