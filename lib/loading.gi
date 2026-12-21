@@ -142,7 +142,7 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupData,
                 fi;
             od;    
             
-            # compupte group orders
+            # compute group orders
             
             data := IRREDSOL_DATA.GROUPS[n][q];
             for d in data do

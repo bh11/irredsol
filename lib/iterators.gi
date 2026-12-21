@@ -79,7 +79,7 @@ InstallGlobalFunction(SelectionIrreducibleSolubleMatrixGroups,
             
         else # n > 1
         
-            # evluate max
+            # evaluate max
             
             if max <> fail then
                 if max then
@@ -182,7 +182,7 @@ InstallGlobalFunction(OrdersAbsolutelyIrreducibleSolubleMatrixGroups,
 ##  entries at odd positions are functions.
 ##  For special functions in this list (each entry in specialfuncs is a list of synonyms
 ##  of such functions) it tests whether the following entry in argl satisfies the 
-##  function in checks corresponding to specailfunc, and that each specialfunc
+##  function in checks corresponding to specialfunc, and that each specialfunc
 ##  only occurs once (including synonyms).
 ##
 ##  The function returns a record with entries specialvalues, functions, and values.
@@ -322,13 +322,13 @@ InstallGlobalFunction(IteratorIrreducibleSolubleMatrixGroups,
         
         if IsBound(r.specialvalues[8]) then
             if Length(r.specialvalues[8]) > 1 then
-                Info(InfoWarning, 2, "IteratorIrreducibleSolubleMatrixGroups: `IsAbsolutelyIrreducibleSolubleMatrixGroup' is redundant");
+                Info(InfoWarning, 2, "IteratorIrreducibleSolubleMatrixGroups: `IsAbsolutelyIrreducibleMatrixGroup' is redundant");
                 iter.absirred := fail;
             else 
                 iter.absirred := r.specialvalues[8][1];
                 if iter.max = true and iter.absirred = false then
                     Info(InfoWarning, 2, "IteratorIrreducibleSolubleMatrixGroups: values of `IsMaximalAbsolutelyIrreducibleSolubleMatrixGroup' ",
-                        "and `IsAbsolutelyIrreducibleSolubleMatrixGroup' contradict each other");
+                        "and `IsAbsolutelyIrreducibleMatrixGroup' contradict each other");
                     return Iterator([]);
                 fi;
             fi;

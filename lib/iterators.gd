@@ -41,7 +41,7 @@ DECLARE_IRREDSOL_FUNCTION("OrdersAbsolutelyIrreducibleSolubleMatrixGroups");
 ##  entries at odd positions are functions.
 ##  For special functions in this list (each entry in specialfuncs is a list of synonyms
 ##  of such functions) it tests whether the following entry in argl satisfies the 
-##  function in checks corresponding to specailfunc, and that each specialfunc
+##  function in checks corresponding to specialfunc, and that each specialfunc
 ##  only occurs once (including synonyms).
 ##
 ##  The function returns a record with entries specialvalues, functions, and values.

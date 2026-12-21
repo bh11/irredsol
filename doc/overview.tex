@@ -14,14 +14,14 @@
 The package {\IRREDSOL} provides a library of irreducible
 soluble subgroups of matrix groups over finite fields and a corresponding library of primitive soluble groups.
 
-Currently, {\IRREDSOL} contains all subgroups, up to conjugacy, of $GL(n, q)$, 
+Currently, {\IRREDSOL} contains all irreducible soluble subgroups, up to conjugacy, of $GL(n, q)$, 
 where $n$ is a positive integer and $q$
 is a prime power satisfying  $q^n \leq 2^{24} - 1 = 16\,777\,215$. The underlying data base consists of 
 $ 921\,371$ absolutely irreducible groups of degree $n > 1$ amounting to $1\,089\,136$ irreducible groups of degree~$n>1$. See Section~"Design of the group library" for details.
 
 The groups in the {\IRREDSOL} 
 library can be accessed one at a time (see Section~"Low
-level access functions"). In addition, there are functions which allow to 
+level access functions"). In addition, there are functions which allow one to 
 search the library for groups with given properties (see Section "Finding
 matrix groups with given properties"). Moreover, given an irreducible soluble matrix group
 <G>, it is possible to identify the group in the library to which <G> is conjugate,
@@ -32,7 +32,7 @@ Apart from this, the {\IRREDSOL} package provides additional functionality
 for matrix groups, such as the computation of imprimitivity systems;
 see Chapter~"Additional functionality for matrix groups".
 
-It is well-known that there is a bijection between the  irreducible soluble subgroups of
+It is well-known that there is a bijection between the conjugacy classes of irreducible soluble subgroups of
 $GL(n, p)$, where
 $p$ is a prime, and the conjugacy classes, or equivalently the isomorphism types, of
 primitive soluble subgroups of ${\rm Sym}(p^n)$. The {\IRREDSOL} package contains
@@ -48,7 +48,7 @@ was originally
 created by Mark Short~\cite{Sho}, and two omissions in $GL(2,13)$ were added later.
 All of these groups are,  of course, also part of the {\IRREDSOL} data base, and the
 {\IRREDSOL} package provides functions to identify the groups in the former
-{\GAP} library in {\IRREDSOL} and vice-versa. See
+{\GAP} library in {\IRREDSOL} and vice versa. See
 Section~"Compatibility with other data libraries".
 
 The groups in the {\IRREDSOL} data base were constructed using the Aschbacher 

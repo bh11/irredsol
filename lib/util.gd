@@ -67,7 +67,7 @@ DeclareGlobalFunction("OrderGroupByCanonicalPcgsByNumber");
 #F  ExponentsCanonicalPcgsByNumber(<pcgs>, <n>)
 ##
 ##  computes the list of exponent vectors (relative to exp) of the
-##  elements of CanonicalPcgsByNumber(<pcgs>, <n>)) without actually
+##  elements of CanonicalPcgsByNumber(<pcgs>, <n>) without actually
 ##  constructing the canonical pcgs itself
 ##  
 DeclareGlobalFunction("ExponentsCanonicalPcgsByNumber");

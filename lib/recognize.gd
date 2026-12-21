@@ -77,7 +77,7 @@ DeclareGlobalFunction("ConjugatingMatImprimitiveOrFail");
 ##
 ##  version of RecognitionIrreducibleSolubleMatrixGroupNC which 
 ##  only works for absolutely irreducible groups G. This version
-##  allows to prescribe a set of absolutely irreducible subgroups
+##  allows one to prescribe a set of absolutely irreducible subgroups
 ##  to which G is compared. This set is described as a subset <inds> of 
 ##  IndicesAbsolutelyIrreducibleSolubleMatrixGroups(n, q), where n is the
 ##  degree of G and q is the order of the trace field of G. if inds is fail,
@@ -94,7 +94,7 @@ DeclareGlobalFunction("RecognitionAISMatrixGroup");
 #F  RecognitionIrreducibleSolubleMatrixGroup(G, wantmat, wantgroup)
 ##
 ##  Let G be an irreducible soluble matrix group over a finite field. 
-##  This function identifies a conjugate H of G group in the library. 
+##  This function identifies a conjugate H of G in the library. 
 ##
 ##  It returns a record which has the following entries:
 ##  id:                contains the id of H (and thus of G), 

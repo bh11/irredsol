@@ -1,6 +1,6 @@
 ############################################################################
 ##
-##  access.gd                    IRREDSOL                  Burkhard Höfling
+##  obsolete.gd                  IRREDSOL                  Burkhard Höfling
 ##
 ##  Copyright © 2003–2016 Burkhard Höfling
 ##
@@ -62,9 +62,9 @@ DECLARE_IRREDSOL_SYNONYMS("IdAbsolutelyIrreducibleSolubleMatrixGroup");
 ##
 ##  see IRREDSOL documentation
 ##  
-DECLAE_IRREDSOL_OBSOLETE("PrimitivePermutationGroupIrreducibleMatrixGroup",
+DECLARE_IRREDSOL_OBSOLETE("PrimitivePermutationGroupIrreducibleMatrixGroup",
     "PrimitivePermGroupIrreducibleMatrixGroup");
-DECLAE_IRREDSOL_OBSOLETE("PrimitivePermutationGroupIrreducibleMatrixGroupNC",
+DECLARE_IRREDSOL_OBSOLETE("PrimitivePermutationGroupIrreducibleMatrixGroupNC",
     "PrimitivePermGroupIrreducibleMatrixGroupNC");
     
 ############################################################################
@@ -73,7 +73,7 @@ DECLAE_IRREDSOL_OBSOLETE("PrimitivePermutationGroupIrreducibleMatrixGroupNC",
 ##
 ##  see IRREDSOL documentation
 ##  
-DECLAE_IRREDSOL_OBSOLETE("PrimitiveSolublePermutationGroup",
+DECLARE_IRREDSOL_OBSOLETE("PrimitiveSolublePermutationGroup",
     "PrimitiveSolublePermGroup");
 
 ###########################################################################
@@ -82,7 +82,7 @@ DECLAE_IRREDSOL_OBSOLETE("PrimitiveSolublePermutationGroup",
 ##
 ##  see IRREDSOL documentation
 ##  
-DECLAE_IRREDSOL_OBSOLETE("IteratorPrimitiveSolublePermutationGroups",
+DECLARE_IRREDSOL_OBSOLETE("IteratorPrimitiveSolublePermutationGroups",
     "IteratorPrimitiveSolublePermGroups");
 
 ###########################################################################
@@ -91,7 +91,7 @@ DECLAE_IRREDSOL_OBSOLETE("IteratorPrimitiveSolublePermutationGroups",
 ##
 ##  see IRREDSOL documentation
 ##  
-DECLAE_IRREDSOL_OBSOLETE("AllPrimitiveSolublePermutationGroups",
+DECLARE_IRREDSOL_OBSOLETE("AllPrimitiveSolublePermutationGroups",
     "AllPrimitiveSolublePermGroups");
 
 
@@ -101,7 +101,7 @@ DECLAE_IRREDSOL_OBSOLETE("AllPrimitiveSolublePermutationGroups",
 ##
 ##  see IRREDSOL documentation
 ##  
-DECLAE_IRREDSOL_OBSOLETE("OnePrimitiveSolublePermutationGroup", 
+DECLARE_IRREDSOL_OBSOLETE("OnePrimitiveSolublePermutationGroup", 
     "OnePrimitiveSolublePermGroup");
 
 

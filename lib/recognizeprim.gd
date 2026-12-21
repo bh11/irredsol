@@ -1,6 +1,6 @@
 ############################################################################
 ##
-##  recognizeprim.gi              IRREDSOL                  Burkhard Höfling
+##  recognizeprim.gd              IRREDSOL                  Burkhard Höfling
 ##
 ##  Copyright © 2003–2016 Burkhard Höfling
 ##

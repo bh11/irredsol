@@ -10,7 +10,7 @@
 ##
 #I  TestFlag(<n>, <i>)
 ##
-##  tests if the i-th bit is set in binary representation the nonnegative 
+##  tests if the i-th bit is set in the binary representation of the nonnegative 
 ##  integer n
 ##  
 InstallGlobalFunction(TestFlag,
@@ -137,7 +137,7 @@ InstallGlobalFunction(OrderGroupByCanonicalPcgsByNumber,
 #F  ExponentsCanonicalPcgsByNumber(<ros>, <n>)
 ##
 ##  computes the list of exponent vectors of the 
-##  elements of CanonicalPcgsByNumber(<pcgs>, <n>)) without actually
+##  elements of CanonicalPcgsByNumber(<pcgs>, <n>) without actually
 ##  constructing the canonical pcgs itself - it is enough to know the 
 ##  relative orders of the pc elements
 ##  

@@ -18,7 +18,7 @@ BindGlobal("IRREDSOL_DATA", rec(
     GUARDIANS := [],          # guardian data, each group in the library 
                               # is a subgroup of a guardian
     GROUPS_LOADED := [],      # indicates which groups have been loaded
-    GAL_PERM := [],           # permutation of grops in the library
+    GAL_PERM := [],           # permutation of groups in the library
                               # induced by the Frobenius automorphism
     MAX := [],                # indices of maximal subgroups of the relevant GL
     GROUPS_DIM1 := [],        # group info for dimension 1
@@ -38,7 +38,7 @@ BindGlobal("IRREDSOL_DATA", rec(
 ##
 ##  computes a record with entries perm, pow, orb, and min where perm is a 
 ##  permutation, orb is the orbit of k under perm, min is the smallest
-##  integer in orb, and <k>^(<pi>^<pow>=<min>, such that [<n>, <q>, <d>, <min>]
+##  integer in orb, and <k>^(<perm>^<pow>) = <min>, such that [<n>, <q>, <d>, <min>]
 ##  is a valid id for the group obtained by rewriting
 ##  AbsolutelyIrreducibleSolubleMatrixGroup(n/d, q^d, k) as a matrix group
 ##  over F_p^n. The result is meaningless if 

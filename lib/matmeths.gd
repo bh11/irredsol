@@ -72,7 +72,7 @@ DECLARE_IRREDSOL_SYNONYMS_ATTR("DegreeOfMatrixGroup");
 ##  see IRREDSOL documentation
 ##  
 ##  MinimalBlockDimension(<G>) is an attribute declared in the primgrp package
-##  but since we don't depend it, we simply also declare it here; GAP is fine
+##  but since we don't depend on it, we simply also declare it here; GAP is fine
 ##  with that as long as both declarations are identical
 ##
 DeclareAttribute("MinimalBlockDimensionOfMatrixGroup", IsMatrixGroup);
