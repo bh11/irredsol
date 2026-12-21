@@ -172,7 +172,10 @@ InstallGlobalFunction(IrreducibleSolubleMatrixGroup,
             fi;
                 
             if o = 1 then
-                hom := IdentityMapping(grp);
+                # keep a generator: recognition builds a module from the images of the generators
+                C := IRREDSOL_DATA.GUARDIANS[1][q][1];
+                hom := GroupHomomorphismByImagesNC(SubgroupNC(C, [One(C)]), grp, [One(C)], [mat]);
+                SetIsBijective(hom, true);
             else
                 Assert(1, Length(IRREDSOL_DATA.GUARDIANS[1][q]) = 1);
                 C := IRREDSOL_DATA.GUARDIANS[1][q][1];
@@ -222,9 +225,11 @@ InstallGlobalFunction(IrreducibleSolubleMatrixGroup,
         SetTraceField(grp, GF(q0));            
         SetConjugatingMatTraceField(grp, One(grp));
         SetRepresentationIsomorphism(grp, hom);
-        SetIsPrimitiveMatrixGroup(grp, MinimalBlockDimensionOfMatrixGroup(grp) = n);
+        SetIsPrimitiveMatrixGroup(grp, MinimalBlockDimensionOfMatrixGroup(grp) = n0);
         SetIsIrreducibleMatrixGroup(grp, true);
         SetIsAbsolutelyIrreducibleMatrixGroup(grp, d = 1);
+        SetIsMaximalAbsolutelyIrreducibleSolubleMatrixGroup(grp,
+            d = 1 and k in IndicesMaximalAbsolutelyIrreducibleSolubleMatrixGroups(n, q));
         SetIsSolvableGroup(grp, true);
         return grp;
     end);
