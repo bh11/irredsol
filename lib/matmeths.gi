@@ -716,7 +716,7 @@ InstallMethod(TraceField, "for irreducible matrix group over finite field", true
 
     function(G)
 
-    local ext, gens, q, q0, module, module2, gens2, c, i, p;
+    local ext, gens, q, q0, q1, module, module2, gens2, divs, e;
     
     q := Size(FieldOfMatrixGroup(G));
     Info(InfoIrredsol, 3, "TraceField: matrix group is over GF(",q,")");
@@ -746,37 +746,36 @@ InstallMethod(TraceField, "for irreducible matrix group over finite field", true
         TryNextMethod();
     fi;
     
-    for c in Collected (Factors(LogInt(q, q0))) do
-        p := c[1];
-        for i in [1..c[2]] do
-        
-            Info(InfoIrredsol, 1, "TraceField: trying if trace field is GF(",q0, ")");
-            # compute Galois conjugate of module
-            gens2 := List(MTX.Generators (module), g -> List(g, row -> List(row, a -> a^q0)));    
-            module2 := GModuleByMats (gens2, MTX.Field (module));
-                         
-            # If module1 and module2 are conjugate, their traces are the same, and thus
-            # invariant under the Galois automorphism. Therefore the traces must belong to GF(q0).
-            # Thus by a theorem of Brauer, module1 (and module2) can be written over GF(q0).
-            # Conversely, if module1^x is over GF(q0) for some matrix x, 
-            # then module1^x = (module1^x)^q0 = (module1^q0)^(x^q0) = module2^(x^q0)
-            # which shows that module1 and module2 are conjugate.
+    # the trace field is the smallest GF(q0^e) passing the test below;
+    # the fields GF(q0^e), e | LogInt(q, q0), do not form a chain
+    divs := DivisorsInt(LogInt(q, q0));
+    for e in divs{[1..Length(divs) - 1]} do
+        q1 := q0^e;
 
-            # see also S. P. Glasby, R. B. Howlett, Writing representations over minimal fields,
-            # Comm. Alg. 25 (1997), 1703--1711
-            
-             if MTX.Isomorphism (module, module2) <> fail then
-                Info(InfoIrredsol, 1, "TraceField: trace field is GF(",q0, ")");
-                return GF(q0);
-            fi;
-    
-            q0 := q0^p; # size of minimal superfield of GF(q0)
-        od;
+        Info(InfoIrredsol, 1, "TraceField: trying if trace field is GF(",q1, ")");
+        # compute Galois conjugate of module
+        gens2 := List(MTX.Generators (module), g -> List(g, row -> List(row, a -> a^q1)));
+        module2 := GModuleByMats (gens2, MTX.Field (module));
+
+        # If module1 and module2 are conjugate, their traces are the same, and thus
+        # invariant under the Galois automorphism. Therefore the traces must belong to GF(q1).
+        # Thus by a theorem of Brauer, module1 (and module2) can be written over GF(q1).
+        # Conversely, if module1^x is over GF(q1) for some matrix x,
+        # then module1^x = (module1^x)^q1 = (module1^q1)^(x^q1) = module2^(x^q1)
+        # which shows that module1 and module2 are conjugate.
+
+        # see also S. P. Glasby, R. B. Howlett, Writing representations over minimal fields,
+        # Comm. Alg. 25 (1997), 1703--1711
+
+        if MTX.Isomorphism (module, module2) <> fail then
+            Info(InfoIrredsol, 1, "TraceField: trace field is GF(",q1, ")");
+            return GF(q1);
+        fi;
     od;
-    
-    Info(InfoIrredsol, 1, "TraceField: not rewritable over subfield: trace field is GF(",q0, ")");
-    
-    return GF(q0);
+
+    Info(InfoIrredsol, 1, "TraceField: not rewritable over subfield: trace field is GF(",q, ")");
+
+    return GF(q);
 end);
 
 
