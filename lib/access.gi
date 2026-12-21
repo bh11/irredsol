@@ -87,7 +87,7 @@ InstallGlobalFunction(PermCanonicalIndexIrreducibleSolubleMatrixGroup,
         while l <> k do
             Add(orb, l);
             # we have l = k^(perm^pow)
-            if l < k then
+            if l < min then
                 powmin := pow;
                 min := l;
             fi;
