@@ -5,7 +5,23 @@
 ##  Copyright © 2003–2016 Burkhard Höfling
 ##
 
-    
+
+############################################################################
+##
+#F  IRREDSOL_IsReadablePackageFile(<relpath>)
+##
+##  tests whether ReadPackage would read <relpath>, which may be gzipped,
+##  without the warning ReadPackage prints if it cannot
+##
+BindGlobal("IRREDSOL_IsReadablePackageFile",
+    function(relpath)
+        local filename;
+
+        filename := Filename(DirectoriesPackageLibrary("irredsol", ""), relpath);
+        return filename <> fail and IsReadableFile(filename) = true;
+    end);
+
+
 ############################################################################
 ##
 #F  IsAvailableAbsolutelyIrreducibleSolubleGroupData(<n>, <q>)
@@ -18,7 +34,11 @@ InstallGlobalFunction(IsAvailableAbsolutelyIrreducibleSolubleGroupData,
         if not IsPosInt(n) or not IsPosInt(q) or not IsPPowerInt(q)  then
             Error("n and q must be positive integers and q must be a prime power");
         fi;
-        return TryLoadAbsolutelyIrreducibleSolubleGroupData(n, q);
+        if n = 1 then
+            return true; # computed on demand
+        fi;
+        return IRREDSOL_IsReadablePackageFile(
+            Concatenation("data/gl_", String(n), "_", String(q), ".grp"));
     end);
     
     
@@ -104,7 +124,10 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupData,
                 # we won't have inconsistencies
             
             pathname := Concatenation("data/gl_", String(n), "_",String(q),".grp");
-            
+            if not IRREDSOL_IsReadablePackageFile(pathname) then
+                return false;
+            fi;
+
             Info(InfoIrredsol, 2, "Reading data file ", pathname);
             if not ReadPackage("irredsol", pathname) then
                 return false;

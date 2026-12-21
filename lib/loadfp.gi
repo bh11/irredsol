@@ -20,9 +20,13 @@ InstallGlobalFunction(IsAvailableAbsolutelyIrreducibleSolubleGroupFingerprintInd
         if not IsPosInt(n) or not IsPosInt(q) or not IsPPowerInt(q)  then
             Error("n and q must be positive integers and q must be a prime power");
         fi;
-        
-        return TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintIndex(n, q);
-        
+
+        if n = 1 then
+            return true;
+        fi;
+        return IRREDSOL_IsReadablePackageFile(
+            Concatenation("fp/gl_", String(n), "_", String(q), ".idx"));
+
     end);
     
     
@@ -49,6 +53,9 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintIndex,
         
         if not IsBound(IRREDSOL_DATA.FP_INDEX[n][q]) then
             pathname := Concatenation("fp/gl_", String(n), "_",String(q),".idx");
+            if not IRREDSOL_IsReadablePackageFile(pathname) then
+                return false;
+            fi;
 
             Info(InfoIrredsol, 2, "Reading data file ", pathname);
 
@@ -96,8 +103,13 @@ InstallGlobalFunction(IsAvailableAbsolutelyIrreducibleSolubleGroupFingerprintDat
                 Error("n, q, and index must be positive integers",
                     ", and q must be a prime power");
         fi;
-        
-        return TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintData(n, q, index);
+
+        if n = 1 then
+            return true;
+        fi;
+        return IsAvailableAbsolutelyIrreducibleSolubleGroupFingerprintIndex(n, q)
+            and IRREDSOL_IsReadablePackageFile(Concatenation("fp/gl_",
+                String(n), "_", String(q), "_", String(index), ".fp"));
     end);
     
     
@@ -122,10 +134,6 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintData,
             IRREDSOL_DATA.FP[n] := [];
         fi;
             
-        if not IsBound(IRREDSOL_DATA.FP[n][q]) then
-            IRREDSOL_DATA.FP[n][q] := [];
-        fi;
-        
         if not IsBound(IRREDSOL_DATA.FP_LOADED[n]) then
             IRREDSOL_DATA.FP_LOADED[n] := [];
         fi;
@@ -140,6 +148,13 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintData,
                 # we won't have inconsistencies
     
             pathname := Concatenation("fp/gl_", String(n), "_",String(q),"_", String(index),".fp");
+            if not IRREDSOL_IsReadablePackageFile(pathname) then
+                return false;
+            fi;
+
+            if not IsBound(IRREDSOL_DATA.FP[n][q]) then
+                IRREDSOL_DATA.FP[n][q] := []; # the file assigns to its entries
+            fi;
 
             Info(InfoIrredsol, 2, "Reading fingerprint file ", pathname);
             if not ReadPackage("irredsol", pathname) then
