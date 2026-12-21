@@ -187,8 +187,10 @@ InstallGlobalFunction(PrimitivePcGroup,
                 if n = 1 then
                     G := IRREDSOL_DATA.GUARDIANS[1][q][1];
                     mat := [[Z(q)]];
+                    # G is trivial if q = 2
                     hom := GroupHomomorphismByImagesNC(G, Group(mat), 
-                        MinimalGeneratingSet(G), [mat]);
+                        MinimalGeneratingSet(G),
+                        ListWithIdenticalEntries(Length(MinimalGeneratingSet(G)), mat));
                     SetIsBijective(hom, true);
                 else
                     hom := IRREDSOL_DATA.GUARDIANS[n][q][desc[1]][3];
@@ -208,10 +210,10 @@ InstallGlobalFunction(PrimitivePcGroup,
             fi;
             ext := IRREDSOL_DATA.PRIM_GUARDIANS[n][q];
             if n = 1 then
-                Assert(1, Length(MinimalGeneratingSet(ext.C)) = 1);
+                Assert(1, Length(MinimalGeneratingSet(ext.C)) <= 1);
                 o := IRREDSOL_DATA.GROUPS_DIM1[q][k][1];
                 pcgsC := InducedPcgsByGenerators(FamilyPcgs(ext.E),
-                    [MinimalGeneratingSet(ext.C)[1]^((q-1)/o)]);
+                    List(MinimalGeneratingSet(ext.C), c -> c^((q-1)/o)));
             else
                 pcgsC := CanonicalPcgsByNumber(ext.pcgsC, desc[2]);
             fi;
