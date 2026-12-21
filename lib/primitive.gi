@@ -351,7 +351,8 @@ InstallGlobalFunction(DoIteratorPrimitiveSolubleGroups,
             return Iterator([]);
         fi;
 
-        iter := rec(convert_func := convert_func);
+        iter := rec(convert_func := convert_func,
+            testfuncs := r.functions, testvals := r.values);
 
         if not IsBound(r.specialvalues[1]) then 
             Error("IteratorPrimitivePcGroupsIterator: You must specify the degree(s) of the desired primitive groups");
@@ -371,38 +372,47 @@ InstallGlobalFunction(DoIteratorPrimitiveSolubleGroups,
 
         iter.IsDoneIterator := function(iterator)
 
-            local d, p, n, orders, o;
+            local d, p, n, orders, o, G;
             
             if iterator!.degind > Length(iterator!.degs) then
-                Error("isDoneIterator called after it returned true");
+                return true;
             fi;
             
-            while IsDoneIterator(iterator!.iteratormatgrp) do
-                iterator!.degind := iterator!.degind + 1;
-                if iterator!.degind > Length(iterator!.degs) then
-                    return true;
-                fi;
-                d := iterator!.degs[iterator!.degind];
-                p := SmallestRootInt(d);
-                n := LogInt(d, p);
-                if IsAvailableIrreducibleSolubleGroupData(n, p) then                
-                    if iterator!.orders <> fail then
-                        orders := [];
-                        for o in iterator!.orders do
-                            if o mod d = 0 then
-                                Add(orders, o/d);
-                            fi;
-                        od;
-                        iterator!.iteratormatgrp := IteratorIrreducibleSolubleMatrixGroups(
-                            Degree, n, Field, GF(p), Order, orders);
-                    else
-                        iterator!.iteratormatgrp := IteratorIrreducibleSolubleMatrixGroups(
-                            Degree, n, Field, GF(p));
-
+            # the remaining functions must be evaluated on the group itself,
+            # so find the next group which passes them
+            while not IsBound(iterator!.nextGroup) do
+                while IsDoneIterator(iterator!.iteratormatgrp) do
+                    iterator!.degind := iterator!.degind + 1;
+                    if iterator!.degind > Length(iterator!.degs) then
+                        return true;
                     fi;
-                else
-                    Error("groups of degree ", d, " are beyond the scope of the IRREDSOL library");
-                    iterator!.iteratormatgrp := Iterator([]);
+                    d := iterator!.degs[iterator!.degind];
+                    p := SmallestRootInt(d);
+                    n := LogInt(d, p);
+                    if IsAvailableIrreducibleSolubleGroupData(n, p) then                
+                        if iterator!.orders <> fail then
+                            orders := [];
+                            for o in iterator!.orders do
+                                if o mod d = 0 then
+                                    Add(orders, o/d);
+                                fi;
+                            od;
+                            iterator!.iteratormatgrp := IteratorIrreducibleSolubleMatrixGroups(
+                                Degree, n, Field, GF(p), Order, orders);
+                        else
+                            iterator!.iteratormatgrp := IteratorIrreducibleSolubleMatrixGroups(
+                                Degree, n, Field, GF(p));
+
+                        fi;
+                    else
+                        Error("groups of degree ", d, " are beyond the scope of the IRREDSOL library");
+                        iterator!.iteratormatgrp := Iterator([]);
+                    fi;
+                od;
+                G := iterator!.convert_func(NextIterator(iterator!.iteratormatgrp));
+                if ForAll([1..Length(iterator!.testfuncs)],
+                        i -> iterator!.testfuncs[i](G) in iterator!.testvals[i]) then
+                    iterator!.nextGroup := G;
                 fi;
             od;
             return false;
@@ -412,20 +422,33 @@ InstallGlobalFunction(DoIteratorPrimitiveSolubleGroups,
             
             local G;
             
-            G := NextIterator(iterator!.iteratormatgrp);
-            return iterator!.convert_func(G);
+            if IsDoneIterator(iterator) then
+                Error("iterator already at its end");
+            fi;
+            G := iterator!.nextGroup;
+            Unbind(iterator!.nextGroup);
+            return G;
         end;
         
         iter.ShallowCopy := function(iterator)
-            return rec(
+
+            local r;
+
+            r := rec(
                 orders := iterator!.orders,
                 degs := iterator!.degs,
                 degind := iterator!.degind,
                 convert_func := iterator!.convert_func,
+                testfuncs := iterator!.testfuncs,
+                testvals := iterator!.testvals,
                 iteratormatgrp := ShallowCopy(iterator!.iteratormatgrp),
                 IsDoneIterator := iterator!.IsDoneIterator,
                 NextIterator := iterator!.NextIterator,
                 ShallowCopy := iterator!.ShallowCopy);
+            if IsBound(iterator!.nextGroup) then
+                r.nextGroup := iterator!.nextGroup;
+            fi;
+            return r;
         end;
         return IteratorByFunctions(iter);
     end);
