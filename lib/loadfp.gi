@@ -115,9 +115,14 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintData,
         fi;
 
         if n = 1 then
-            return; # group is unique, up to conjugacy - no information stored
+            return true; # group is unique, up to conjugacy - no information stored
         fi;
-        
+
+        # the index tells which fingerprints the data file holds
+        if not TryLoadAbsolutelyIrreducibleSolubleGroupFingerprintIndex(n, q) then
+            return false;
+        fi;
+
         if not IsBound(IRREDSOL_DATA.FP[n]) then
             IRREDSOL_DATA.FP[n] := [];
         fi;
@@ -187,7 +192,11 @@ InstallGlobalFunction(LoadAbsolutelyIrreducibleSolubleGroupFingerprints,
         if not IsPosInt(n) or not IsPosInt(q) or not IsPPowerInt(q) then
             Error("n and q must be positive integers, and q must be a prime power");
         fi;
-    
+
+        if n = 1 then
+            return; # no fingerprints needed
+        fi;
+
         LoadAbsolutelyIrreducibleSolubleGroupFingerprintIndex(n, q);
         for i in Set(IRREDSOL_DATA.FP_INDEX[n][q][2]) do
             LoadAbsolutelyIrreducibleSolubleGroupFingerprintData(n, q, i);
