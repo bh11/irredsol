@@ -166,7 +166,7 @@ InstallGlobalFunction(PrimitivePcGroupIrreducibleMatrixGroupNC,
 InstallGlobalFunction(PrimitivePcGroup,
     function(n, p, d, k)
       
-        local q, desc, G, mat, bas, hom, ext, o, pcgs, pcgsC, pcgsV, H;
+        local q, desc, gi, G, mat, bas, hom, ext, o, pcgs, pcgsC, pcgsV, H;
          
         if not IsPosInt(n) or not IsPosInt(d) or not IsPosInt(p) or not IsPrimeInt(p) or n mod d <> 0 then
             Error("n, p, and d must be positive integers, ",
@@ -177,13 +177,20 @@ InstallGlobalFunction(PrimitivePcGroup,
             n := n /d;
             q := p^d;
             LoadAbsolutelyIrreducibleSolubleGroupData(n, q);
+            # index of the guardian containing group k
             if n > 1 then
                 desc := IRREDSOL_DATA.GROUPS[n][q][k];
+                gi := desc[1];
+            else
+                gi := 1;
             fi;
             if not IsBound(IRREDSOL_DATA.PRIM_GUARDIANS[n]) then
                 IRREDSOL_DATA.PRIM_GUARDIANS[n] := [];
             fi;
             if not IsBound(IRREDSOL_DATA.PRIM_GUARDIANS[n][q]) then
+                IRREDSOL_DATA.PRIM_GUARDIANS[n][q] := [];
+            fi;
+            if not IsBound(IRREDSOL_DATA.PRIM_GUARDIANS[n][q][gi]) then
                 if n = 1 then
                     G := IRREDSOL_DATA.GUARDIANS[1][q][1];
                     mat := [[Z(q)]];
@@ -191,7 +198,7 @@ InstallGlobalFunction(PrimitivePcGroup,
                         MinimalGeneratingSet(G), [mat]);
                     SetIsBijective(hom, true);
                 else
-                    hom := IRREDSOL_DATA.GUARDIANS[n][q][desc[1]][3];
+                    hom := IRREDSOL_DATA.GUARDIANS[n][q][gi][3];
                     G := Source(hom);
                 fi;
                 if d > 1 then
@@ -202,11 +209,11 @@ InstallGlobalFunction(PrimitivePcGroup,
                         InducedPcgsWrtFamilyPcgs(G), mat);
                 fi;
                     
-                IRREDSOL_DATA.PRIM_GUARDIANS[n][q] := 
+                IRREDSOL_DATA.PRIM_GUARDIANS[n][q][gi] :=
                     PcGroupExtensionByMatrixAction(InducedPcgsWrtFamilyPcgs(G), hom);
 
             fi;
-            ext := IRREDSOL_DATA.PRIM_GUARDIANS[n][q];
+            ext := IRREDSOL_DATA.PRIM_GUARDIANS[n][q][gi];
             if n = 1 then
                 Assert(1, Length(MinimalGeneratingSet(ext.C)) = 1);
                 o := IRREDSOL_DATA.GROUPS_DIM1[q][k][1];
