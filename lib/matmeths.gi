@@ -652,6 +652,9 @@ InstallMethod(ImprimitivitySystemsOp, "for matrix group handled by nice mono. an
     [IsFFEMatrixGroup and IsHandledByNiceMonomorphism, IsField and IsFinite], 0, 
     function(G, F)
         local rep;
+        if not IsIrreducibleMatrixGroup(G, F) then
+            Error("G must be irreducible over F");
+        fi;
         rep := RepresentationIsomorphism (G);
         return ImprimitivitySystemsForRepresentation (Source (rep), rep, F, 0);
     end);
