@@ -24,6 +24,19 @@ gap> UnloadAbsolutelyIrreducibleSolubleGroupData(1, 5);
 gap> LoadedAbsolutelyIrreducibleSolubleGroupData();
 [ [ 2, [ 3 ] ] ]
 
+# the memory needed for degree-1 data does not grow with q
+gap> UnloadAbsolutelyIrreducibleSolubleGroupData();
+gap> mem := TotalMemoryAllocated();;
+gap> LoadAbsolutelyIrreducibleSolubleGroupData(1, 2^24);
+gap> TotalMemoryAllocated() - mem < 2^24;
+true
+gap> LoadAbsolutelyIrreducibleSolubleGroupData(1, 5);
+gap> LoadedAbsolutelyIrreducibleSolubleGroupData();
+[ [ 1, [ 5, 16777216 ] ] ]
+gap> UnloadAbsolutelyIrreducibleSolubleGroupData(1, 2^24);
+gap> LoadedAbsolutelyIrreducibleSolubleGroupData();
+[ [ 1, [ 5 ] ] ]
+
 #
 gap> UnloadAbsolutelyIrreducibleSolubleGroupData();
 gap> STOP_TEST("degree1data");

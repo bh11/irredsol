@@ -107,6 +107,61 @@ if not IsBound(GroupGeneralMappingByImagesNC) then
 fi;
 
 
+############################################################################
+##
+#F  IRREDSOL_SparseList()
+##
+##  returns an empty object which supports l[i], l[i] := x, IsBound(l[i]) and
+##  Unbind(l[i]) like a list, but only needs memory for its bound entries
+##
+DeclareRepresentation("IRREDSOL_IsSparseListRep", IsComponentObjectRep, []);
+
+BindGlobal("IRREDSOL_SparseListType",
+    NewType(NewFamily("IRREDSOL_SparseListFamily"),
+        IRREDSOL_IsSparseListRep and IsMutable));
+
+BindGlobal("IRREDSOL_SparseList",
+    function()
+        return Objectify(IRREDSOL_SparseListType, rec());
+    end);
+
+InstallOtherMethod(\[\], "for an IRREDSOL sparse list",
+    [IRREDSOL_IsSparseListRep, IsPosInt],
+    function(l, i)
+        return l!.(i);
+    end);
+
+InstallOtherMethod(\[\]\:\=, "for an IRREDSOL sparse list",
+    [IRREDSOL_IsSparseListRep and IsMutable, IsPosInt, IsObject],
+    function(l, i, x)
+        l!.(i) := x;
+    end);
+
+InstallOtherMethod(IsBound\[\], "for an IRREDSOL sparse list",
+    [IRREDSOL_IsSparseListRep, IsPosInt],
+    function(l, i)
+        return IsBound(l!.(i));
+    end);
+
+InstallOtherMethod(Unbind\[\], "for an IRREDSOL sparse list",
+    [IRREDSOL_IsSparseListRep and IsMutable, IsPosInt],
+    function(l, i)
+        Unbind(l!.(i));
+    end);
+
+
+############################################################################
+##
+#F  IRREDSOL_BoundPositions(<l>)
+##
+##  returns the set of bound positions of the sparse list <l>
+##
+BindGlobal("IRREDSOL_BoundPositions",
+    function(l)
+        return Set(List(NamesOfComponents(l), Int));
+    end);
+
+
 
 ############################################################################
 ##
