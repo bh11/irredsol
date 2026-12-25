@@ -24,5 +24,16 @@ gap> Length(sys);
 gap> Set(sys, s -> Set(s.bases)) = BruteForceSystems(G, GF(2));
 true
 
+# reducible groups are rejected
+gap> ImprimitivitySystems(Group(Z(2)*[[1,1],[0,1]]));
+Error, G must be irreducible over F
+gap> G := IrreducibleSolubleMatrixGroup(2, 2, 2, 1);;
+gap> ImprimitivitySystems(G, GF(4));
+Error, G must be irreducible over F
+gap> Length(ImprimitivitySystems(G, GF(2)));
+1
+gap> Length(ImprimitivitySystems(Group([[Z(3)^0]])));
+1
+
 #
 gap> STOP_TEST("imprimitivitysystems", 0);
