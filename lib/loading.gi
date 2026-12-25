@@ -49,7 +49,7 @@ InstallGlobalFunction(IsAvailableAbsolutelyIrreducibleSolubleGroupData,
 InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupData,
     function(n, q)
     
-        local filename, pathname, dirs, dir, inds, desc, guardianData, guardianDesc, data, 
+        local cache, filename, pathname, dirs, dir, inds, desc, guardianData, guardianDesc, data,
             i, j, p, d, e, orders, divs, t, info, q0, m, G, H, hom, inv,
             pos, gdPos, maxes, maxcodes, pcgs;
         
@@ -57,6 +57,16 @@ InstallGlobalFunction(TryLoadAbsolutelyIrreducibleSolubleGroupData,
             Error("n and q must be positive integers and q must be a prime power");
         fi;
         
+        # plain lists indexed by q are too large for n = 1, where q reaches 2^24
+        if n = 1 then
+            for cache in [IRREDSOL_DATA.GAL_PERM, IRREDSOL_DATA.GUARDIANS,
+                    IRREDSOL_DATA.PRIM_GUARDIANS] do
+                if not IsBound(cache[1]) then
+                    cache[1] := IRREDSOL_SparseList();
+                fi;
+            od;
+        fi;
+
         if not IsBound(IRREDSOL_DATA.GAL_PERM[n]) then
             IRREDSOL_DATA.GAL_PERM[n] := [];
         fi;
@@ -227,8 +237,7 @@ InstallGlobalFunction(LoadedAbsolutelyIrreducibleSolubleGroupData,
         data := [];
 
         # degree-1 data is kept in GROUPS_DIM1, not in GROUPS
-        fields := Filtered([1..Length(IRREDSOL_DATA.GROUPS_DIM1)],
-            q -> IsBound(IRREDSOL_DATA.GROUPS_DIM1[q]));
+        fields := IRREDSOL_BoundPositions(IRREDSOL_DATA.GROUPS_DIM1);
         if not IsEmpty(fields) then
             Add(data, [1, fields]);
         fi;
@@ -287,14 +296,14 @@ InstallGlobalFunction(UnloadAbsolutelyIrreducibleSolubleGroupData,
             IRREDSOL_DATA.GROUPS_LOADED := [];
             IRREDSOL_DATA.GAL_PERM := [];
             IRREDSOL_DATA.MAX := [];
-            IRREDSOL_DATA.GROUPS_DIM1 := [];
+            IRREDSOL_DATA.GROUPS_DIM1 := IRREDSOL_SparseList();
             IRREDSOL_DATA.PRIM_GUARDIANS := [];
         elif IsPosInt(arg[1]) and Length(arg) = 1 then
             UnbindIfBound(IRREDSOL_DATA.GAL_PERM, arg[1]);
             UnbindIfBound(IRREDSOL_DATA.GUARDIANS, arg[1]);
             UnbindIfBound(IRREDSOL_DATA.PRIM_GUARDIANS, arg[1]);
             if arg[1] = 1 then
-                IRREDSOL_DATA.GROUPS_DIM1 := [];
+                IRREDSOL_DATA.GROUPS_DIM1 := IRREDSOL_SparseList();
             else
                 UnbindIfBound(IRREDSOL_DATA.GROUPS, arg[1]);
                 UnbindIfBound(IRREDSOL_DATA.MAX, arg[1]);

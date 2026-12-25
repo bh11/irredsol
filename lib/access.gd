@@ -21,7 +21,8 @@ BindGlobal("IRREDSOL_DATA", rec(
     GAL_PERM := [],           # permutation of groups in the library
                               # induced by the Frobenius automorphism
     MAX := [],                # indices of maximal subgroups of the relevant GL
-    GROUPS_DIM1 := [],        # group info for dimension 1
+    GROUPS_DIM1 := IRREDSOL_SparseList(),
+                              # group info for dimension 1
     PRIM_GUARDIANS := [],     # primitive groups corresponding to guardians,
                               # each primitive pc group in the library will be a subgroup 
                               # of this guardian
