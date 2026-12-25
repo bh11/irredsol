@@ -184,9 +184,10 @@ Each imprimitivity system is given by a record with the following entries:
           in Hermite normal form so that the action of <G> on the imprimitivity
           system can be determined by `OnSubspacesByCanonicalBasis'
           
-`stab1' & the subgroup of <G> stabilizing the subspace <W> spanned by `bases[1]'
+`stab1' & the subgroup of `Source'(`RepresentationIsomorphism'(<G>)) whose image 
+          in <G> is the stabilizer of the subspace <W> spanned by `bases[1]'
 
-`min'   & is true if the imprimitivity system is minimal, that is, if `stab1' 
+`min'   & is true if the imprimitivity system is minimal, that is, if this stabilizer 
           acts primitively on <W>, and false otherwise 
 \enditems
 
