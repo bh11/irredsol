@@ -659,6 +659,9 @@ InstallGlobalFunction(RecognitionAISMatrixGroup,
         F := TraceField(G);
         n := DegreeOfMatrixGroup(G);
         q := Size(F);
+        if not TryLoadAbsolutelyIrreducibleSolubleGroupData(n, q) then
+            return fail;
+        fi;
         order := Size(G);
         
         info := rec(); # set up the answer
