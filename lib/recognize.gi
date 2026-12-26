@@ -824,7 +824,7 @@ InstallGlobalFunction(RecognitionAISMatrixGroup,
         i := inds[Length(inds)];
         info.id := [DegreeOfMatrixGroup(G), Size(F), 1, i];
         Info(InfoIrredsol, 1, "group id is ", info.id);
-        if not wantgroup and not wantmat then
+        if not wantgroup and not wantmat and not wantiso then
             return info;
         fi;
         H := IrreducibleSolubleMatrixGroup(DegreeOfMatrixGroup(G), Size(F), 1, i);
@@ -1005,22 +1005,14 @@ InstallGlobalFunction(RecognitionIrreducibleSolubleMatrixGroupNC,
                 newinfo.group := CallFuncList(IrreducibleSolubleMatrixGroup, newinfo.id);
             fi;
 
-            if wantmat then
-                Info(InfoIrredsol, 1, "determining conjugating matrix");
+            if wantmat or wantiso then
                 # raising to gal-th power is the field automorphism which maps H to a conjugate of
                 # the absolutely irreducible group which is used to construct the irreducible group
                 # we want to find
                 gal := q^perm_pow.pow; 
                 if gal = 1 then
-                     gens := List(MTX.Generators(module), mat -> mat^info.mat);
-                     Info(InfoIrredsol, 1, "already got right Galois conjugate");
-                     if wantiso then
-                        if Source (RepresentationIsomorphism (newinfo.group)) <> Range (info.iso) then
-                            Error("sources of isomorphisms don't match");
-                        fi;
-                        newinfo.iso := info.iso;
-                    fi;
-               else
+                    Info(InfoIrredsol, 1, "already got right Galois conjugate");
+                else
                     # construct Galois conjugate of module
                     
                     Info(InfoIrredsol, 1, "computing and recognizing Galois conjugate");
@@ -1046,21 +1038,27 @@ InstallGlobalFunction(RecognitionIrreducibleSolubleMatrixGroupNC,
                     
                     # recognize absolutely irreducible component
                                     
-                    conjinfo := RecognitionAISMatrixGroup(H, [perm_pow.min], true, false, wantiso);
+                    conjinfo := RecognitionAISMatrixGroup(H, [perm_pow.min], wantmat, false, wantiso);
                     if conjinfo = fail then 
                         Error("panic: internal error, Galois conjugate isn't in the library");
                     elif conjinfo.id <> [info.id[1], info.id[2], 1, perm_pow.min] then
                         Error("panic: internal error, didn't find correct Galois conjugate");
                     fi;
-                    gens := List(MTX.Generators (module), mat -> mat^conjinfo.mat);
-                    if wantiso then
-                        if Source (RepresentationIsomorphism (newinfo.group)) <> Range (conjinfo.iso) then
-                            Error("sources of isomorphisms don't match");
-                        fi;
-                        newinfo.iso := conjinfo.iso;
-                    fi;
+                    info := conjinfo;
                 fi;
-                 
+            fi;
+
+            if wantiso then
+                H := CallFuncList(IrreducibleSolubleMatrixGroup, newinfo.id);
+                if Source (RepresentationIsomorphism (H)) <> Range (info.iso) then
+                    Error("sources of isomorphisms don't match");
+                fi;
+                newinfo.iso := info.iso;
+            fi;
+
+            if wantmat then
+                Info(InfoIrredsol, 1, "determining conjugating matrix");
+                gens := List(MTX.Generators (module), mat -> mat^info.mat);
                 basis := CanonicalBasis (AsVectorSpace (GF(q), GF(q^d)));
                       # it is important to use CanonicalBasis here, in order to be sure
                       # that the result is the same as during the construction of
